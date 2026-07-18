@@ -1,0 +1,10 @@
+{
+  "id": "medical-general",
+  "displayName": "Medical — General",
+  "description": "Top 5000 clinical terms in everyday use — anatomy, diseases, drugs, and procedures from the NLM MeSH vocabulary, ranked by real-world usage.",
+  "category": "professional",
+  "domainTag": "medical-general",
+  "version": "1.1.0",
+  "wordCount": 5017,
+  "iconSystemName": "stethoscope"
+}

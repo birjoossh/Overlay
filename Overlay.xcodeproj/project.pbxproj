@@ -1,0 +1,730 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08B42A8503F2CB338D2BD856 /* SuggestionChipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2FFD250C490C67A33CC8C5B /* SuggestionChipView.swift */; };
+		0D40B26A4D43780F2365C65F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A980E96F3D2E6F71077197DC /* Assets.xcassets */; };
+		164DABADAD7539A8566717BE /* PackCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E6557F5F3067E198EA87770 /* PackCatalogView.swift */; };
+		1774632BA7A2BF7092D184F4 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC1A345954B2C6991F6933F2 /* OnboardingViewModel.swift */; };
+		21AA1C7901772AD2DEBB7C82 /* OnboardingWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736032028711AB110B146809 /* OnboardingWelcomeView.swift */; };
+		379E631E932A5B49C64A3C24 /* OverlayCore in Frameworks */ = {isa = PBXBuildFile; productRef = AD31A9CDCE42CF2DEEE6B73E /* OverlayCore */; };
+		4A962AB0C7F83EC2116A7823 /* OverlayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84436FB78F5AD35EE127377B /* OverlayApp.swift */; };
+		54C7A3E357B9349EAF7203B0 /* OverlayE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5355CCDDDB1D202EEB50FBA5 /* OverlayE2ETests.swift */; };
+		55206D999A2065E3A6F5EA5C /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0C8F5929ADD931449C3F90 /* OnboardingFlowView.swift */; };
+		57AC0791A8EACD7F51E25829 /* SuggestionStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168A372FD55DE691115E86D0 /* SuggestionStripView.swift */; };
+		57B6CA9DFBA689E8ECBD9219 /* OverlayKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4A0550DDB46632814CBE8083 /* OverlayKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5B07E6383714C54BD56FF1C8 /* KeyboardSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59B509C87F187CDB06C4356D /* KeyboardSessionStore.swift */; };
+		690A36F513F3C002BE3B5C0A /* Packs in Resources */ = {isa = PBXBuildFile; fileRef = 2FB9556D91FDB0B902DF357A /* Packs */; };
+		699E4A385275DA1BAE1D7A67 /* PackDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA85F0B7C755F3BCCA45F36E /* PackDetailView.swift */; };
+		7716FCE0534EB5E29D986231 /* SettingsStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAB368693DBB9CAB7718BEE /* SettingsStatusView.swift */; };
+		A639B97DB0CD54C363EA1FC5 /* OverlayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 61E9D136BE61961AB79F1F36 /* OverlayCore */; };
+		A64EEEAAA0702DD8E139B673 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB84BC73EDE6F7DDAF9E521 /* KeyboardViewController.swift */; };
+		B413395A4B4E3FC7B50510CF /* PackCatalogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C150531E75A59952EA6010C /* PackCatalogViewModel.swift */; };
+		C239171190C05C3B2365F4FC /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B112B9C0687BAD22C82064 /* RootTabView.swift */; };
+		C2DEBD723788DF8532473FD2 /* OnboardingEnableKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B28C7BD9269086705D6942B /* OnboardingEnableKeyboardView.swift */; };
+		C2FC11D26D14B1A4A4962E60 /* OnboardingFullAccessExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160C4CEC6E8B45829975728D /* OnboardingFullAccessExplainerView.swift */; };
+		C49A99493879C0ED3BF88584 /* KeyboardKit in Frameworks */ = {isa = PBXBuildFile; productRef = E36D2F5FF756E6C01850A04F /* KeyboardKit */; };
+		E7F88D4AC0033F268FD015AD /* KeyboardState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05ED3AEAF668EB24AAF302B1 /* KeyboardState.swift */; };
+		F4157E88B7EC71A836AAC16C /* PackRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9D5D7F440F67D55F27DD272 /* PackRowView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B7AE6D940123C5FC18FE4CBC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 23F2E16F4528F78D5E201974 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 21326477D786459EA4FFA9A3;
+			remoteInfo = OverlayKeyboard;
+		};
+		BAC36F33CA8F0C5A49F811C9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 23F2E16F4528F78D5E201974 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6444245C4C56DCD6EDE19999;
+			remoteInfo = Overlay;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AA4FBF6EBF97E80A0A4976C9 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				57B6CA9DFBA689E8ECBD9219 /* OverlayKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		05ED3AEAF668EB24AAF302B1 /* KeyboardState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardState.swift; sourceTree = "<group>"; };
+		0DB84BC73EDE6F7DDAF9E521 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		160C4CEC6E8B45829975728D /* OnboardingFullAccessExplainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFullAccessExplainerView.swift; sourceTree = "<group>"; };
+		168A372FD55DE691115E86D0 /* SuggestionStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionStripView.swift; sourceTree = "<group>"; };
+		2C150531E75A59952EA6010C /* PackCatalogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackCatalogViewModel.swift; sourceTree = "<group>"; };
+		2FB9556D91FDB0B902DF357A /* Packs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Packs; path = App/Resources/Packs; sourceTree = SOURCE_ROOT; };
+		4A0550DDB46632814CBE8083 /* OverlayKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OverlayKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E6557F5F3067E198EA87770 /* PackCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackCatalogView.swift; sourceTree = "<group>"; };
+		5355CCDDDB1D202EEB50FBA5 /* OverlayE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayE2ETests.swift; sourceTree = "<group>"; };
+		546F53BB50AD474C45AE1048 /* OverlayUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OverlayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		59B509C87F187CDB06C4356D /* KeyboardSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardSessionStore.swift; sourceTree = "<group>"; };
+		736032028711AB110B146809 /* OnboardingWelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWelcomeView.swift; sourceTree = "<group>"; };
+		84436FB78F5AD35EE127377B /* OverlayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayApp.swift; sourceTree = "<group>"; };
+		8B28C7BD9269086705D6942B /* OnboardingEnableKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingEnableKeyboardView.swift; sourceTree = "<group>"; };
+		98584EA171714B049D09E61D /* OverlayCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = OverlayCore; path = Packages/OverlayCore; sourceTree = SOURCE_ROOT; };
+		A2FFD250C490C67A33CC8C5B /* SuggestionChipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionChipView.swift; sourceTree = "<group>"; };
+		A980E96F3D2E6F71077197DC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A9B112B9C0687BAD22C82064 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		B9D5D7F440F67D55F27DD272 /* PackRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackRowView.swift; sourceTree = "<group>"; };
+		BD0C8F5929ADD931449C3F90 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		BEAB368693DBB9CAB7718BEE /* SettingsStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStatusView.swift; sourceTree = "<group>"; };
+		BEBA155C2D1BD3DC9650E852 /* Overlay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Overlay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC1A345954B2C6991F6933F2 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
+		FA85F0B7C755F3BCCA45F36E /* PackDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackDetailView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		942E3DBF0E249AE89778BD37 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				379E631E932A5B49C64A3C24 /* OverlayCore in Frameworks */,
+				C49A99493879C0ED3BF88584 /* KeyboardKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD2017C0EBCB5CE92AF65896 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A639B97DB0CD54C363EA1FC5 /* OverlayCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		06BF79EBF79B323193EFC50E /* Catalog */ = {
+			isa = PBXGroup;
+			children = (
+				4E6557F5F3067E198EA87770 /* PackCatalogView.swift */,
+				FA85F0B7C755F3BCCA45F36E /* PackDetailView.swift */,
+				B9D5D7F440F67D55F27DD272 /* PackRowView.swift */,
+			);
+			path = Catalog;
+			sourceTree = "<group>";
+		};
+		0B8FA6302B8ADF7C5E15EE09 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				8B28C7BD9269086705D6942B /* OnboardingEnableKeyboardView.swift */,
+				BD0C8F5929ADD931449C3F90 /* OnboardingFlowView.swift */,
+				160C4CEC6E8B45829975728D /* OnboardingFullAccessExplainerView.swift */,
+				736032028711AB110B146809 /* OnboardingWelcomeView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		116E2FC56E6302FCD4E13B72 = {
+			isa = PBXGroup;
+			children = (
+				18F39C6742FF7E3FAD5C1F4C /* App */,
+				E4530CB8461CFDCBEDB47BBD /* KeyboardExtension */,
+				62A53DD2664A0A1F6C5F5443 /* Packages */,
+				E70A3125CC3230D2C3C30ED0 /* UITests */,
+				CF662C0CC3DFC7CBBC3E0B44 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		18F39C6742FF7E3FAD5C1F4C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A980E96F3D2E6F71077197DC /* Assets.xcassets */,
+				84436FB78F5AD35EE127377B /* OverlayApp.swift */,
+				B57C83BB08B6D93478BF51A6 /* Resources */,
+				E14CC09CB8B417F5CB5DF79B /* ViewModels */,
+				7C36424344E509C33F079D30 /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1D7553A9B6F0B77E8DE5C66A /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A2FFD250C490C67A33CC8C5B /* SuggestionChipView.swift */,
+				168A372FD55DE691115E86D0 /* SuggestionStripView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		62A53DD2664A0A1F6C5F5443 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				98584EA171714B049D09E61D /* OverlayCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		7C36424344E509C33F079D30 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A9B112B9C0687BAD22C82064 /* RootTabView.swift */,
+				06BF79EBF79B323193EFC50E /* Catalog */,
+				0B8FA6302B8ADF7C5E15EE09 /* Onboarding */,
+				B9A8C1CD1C650D5274926AA2 /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		80F773689D5A009895E19F4C /* State */ = {
+			isa = PBXGroup;
+			children = (
+				59B509C87F187CDB06C4356D /* KeyboardSessionStore.swift */,
+				05ED3AEAF668EB24AAF302B1 /* KeyboardState.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
+		B57C83BB08B6D93478BF51A6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2FB9556D91FDB0B902DF357A /* Packs */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B9A8C1CD1C650D5274926AA2 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BEAB368693DBB9CAB7718BEE /* SettingsStatusView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		CF662C0CC3DFC7CBBC3E0B44 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BEBA155C2D1BD3DC9650E852 /* Overlay.app */,
+				4A0550DDB46632814CBE8083 /* OverlayKeyboard.appex */,
+				546F53BB50AD474C45AE1048 /* OverlayUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E14CC09CB8B417F5CB5DF79B /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				EC1A345954B2C6991F6933F2 /* OnboardingViewModel.swift */,
+				2C150531E75A59952EA6010C /* PackCatalogViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		E4530CB8461CFDCBEDB47BBD /* KeyboardExtension */ = {
+			isa = PBXGroup;
+			children = (
+				0DB84BC73EDE6F7DDAF9E521 /* KeyboardViewController.swift */,
+				80F773689D5A009895E19F4C /* State */,
+				1D7553A9B6F0B77E8DE5C66A /* Views */,
+			);
+			path = KeyboardExtension;
+			sourceTree = "<group>";
+		};
+		E70A3125CC3230D2C3C30ED0 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				5355CCDDDB1D202EEB50FBA5 /* OverlayE2ETests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		21326477D786459EA4FFA9A3 /* OverlayKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3B3891208854F658B8E0BB4A /* Build configuration list for PBXNativeTarget "OverlayKeyboard" */;
+			buildPhases = (
+				87FA430F2ED232DDA2538427 /* Sources */,
+				942E3DBF0E249AE89778BD37 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OverlayKeyboard;
+			packageProductDependencies = (
+				AD31A9CDCE42CF2DEEE6B73E /* OverlayCore */,
+				E36D2F5FF756E6C01850A04F /* KeyboardKit */,
+			);
+			productName = OverlayKeyboard;
+			productReference = 4A0550DDB46632814CBE8083 /* OverlayKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		6444245C4C56DCD6EDE19999 /* Overlay */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F56465F02D2943593C411A3 /* Build configuration list for PBXNativeTarget "Overlay" */;
+			buildPhases = (
+				F9373701E5ABF958C7C09743 /* Sources */,
+				F6C0C2F598A13EDC23BD0BD0 /* Resources */,
+				FD2017C0EBCB5CE92AF65896 /* Frameworks */,
+				AA4FBF6EBF97E80A0A4976C9 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C92056BFEAD70853AEA350CA /* PBXTargetDependency */,
+			);
+			name = Overlay;
+			packageProductDependencies = (
+				61E9D136BE61961AB79F1F36 /* OverlayCore */,
+			);
+			productName = Overlay;
+			productReference = BEBA155C2D1BD3DC9650E852 /* Overlay.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A894552BCBEDB3A69F25BAF1 /* OverlayUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 202631FFC6D68A88990468C3 /* Build configuration list for PBXNativeTarget "OverlayUITests" */;
+			buildPhases = (
+				3E3057AED5DEA2B74123618B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A19DB356357D4879B1EFABB2 /* PBXTargetDependency */,
+			);
+			name = OverlayUITests;
+			packageProductDependencies = (
+			);
+			productName = OverlayUITests;
+			productReference = 546F53BB50AD474C45AE1048 /* OverlayUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		23F2E16F4528F78D5E201974 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A894552BCBEDB3A69F25BAF1 = {
+						TestTargetID = 6444245C4C56DCD6EDE19999;
+					};
+				};
+			};
+			buildConfigurationList = 173E429B3E25578659A977B3 /* Build configuration list for PBXProject "Overlay" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 116E2FC56E6302FCD4E13B72;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F4D8A1E0E2FBE3882C3FCE50 /* XCRemoteSwiftPackageReference "KeyboardKit" */,
+				270AB410D87125356386838F /* XCLocalSwiftPackageReference "Packages/OverlayCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CF662C0CC3DFC7CBBC3E0B44 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6444245C4C56DCD6EDE19999 /* Overlay */,
+				21326477D786459EA4FFA9A3 /* OverlayKeyboard */,
+				A894552BCBEDB3A69F25BAF1 /* OverlayUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F6C0C2F598A13EDC23BD0BD0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D40B26A4D43780F2365C65F /* Assets.xcassets in Resources */,
+				690A36F513F3C002BE3B5C0A /* Packs in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3E3057AED5DEA2B74123618B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54C7A3E357B9349EAF7203B0 /* OverlayE2ETests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		87FA430F2ED232DDA2538427 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B07E6383714C54BD56FF1C8 /* KeyboardSessionStore.swift in Sources */,
+				E7F88D4AC0033F268FD015AD /* KeyboardState.swift in Sources */,
+				A64EEEAAA0702DD8E139B673 /* KeyboardViewController.swift in Sources */,
+				08B42A8503F2CB338D2BD856 /* SuggestionChipView.swift in Sources */,
+				57AC0791A8EACD7F51E25829 /* SuggestionStripView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9373701E5ABF958C7C09743 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C2DEBD723788DF8532473FD2 /* OnboardingEnableKeyboardView.swift in Sources */,
+				55206D999A2065E3A6F5EA5C /* OnboardingFlowView.swift in Sources */,
+				C2FC11D26D14B1A4A4962E60 /* OnboardingFullAccessExplainerView.swift in Sources */,
+				1774632BA7A2BF7092D184F4 /* OnboardingViewModel.swift in Sources */,
+				21AA1C7901772AD2DEBB7C82 /* OnboardingWelcomeView.swift in Sources */,
+				4A962AB0C7F83EC2116A7823 /* OverlayApp.swift in Sources */,
+				164DABADAD7539A8566717BE /* PackCatalogView.swift in Sources */,
+				B413395A4B4E3FC7B50510CF /* PackCatalogViewModel.swift in Sources */,
+				699E4A385275DA1BAE1D7A67 /* PackDetailView.swift in Sources */,
+				F4157E88B7EC71A836AAC16C /* PackRowView.swift in Sources */,
+				C239171190C05C3B2365F4FC /* RootTabView.swift in Sources */,
+				7716FCE0534EB5E29D986231 /* SettingsStatusView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A19DB356357D4879B1EFABB2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6444245C4C56DCD6EDE19999 /* Overlay */;
+			targetProxy = BAC36F33CA8F0C5A49F811C9 /* PBXContainerItemProxy */;
+		};
+		C92056BFEAD70853AEA350CA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 21326477D786459EA4FFA9A3 /* OverlayKeyboard */;
+			targetProxy = B7AE6D940123C5FC18FE4CBC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		029970B430A7B136D619E9AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Overlay.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 6J9MPB7J82;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bg.overlay.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		0E696AE9D61E3996979C30A7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KeyboardExtension/KeyboardExtension.entitlements;
+				DEVELOPMENT_TEAM = 6J9MPB7J82;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KeyboardExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bg.overlay.app.keyboard;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		0F2FE87700B40102D9BB294D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bg.overlay.app.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Overlay;
+			};
+			name = Debug;
+		};
+		56E5EA745EA0C1D2C0B38522 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5C74DFF8EF555687A1F31B89 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bg.overlay.app.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Overlay;
+			};
+			name = Release;
+		};
+		63986DD33C4C77075170E5FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KeyboardExtension/KeyboardExtension.entitlements;
+				DEVELOPMENT_TEAM = 6J9MPB7J82;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KeyboardExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bg.overlay.app.keyboard;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		648E185FC56AA6A6B7DB7DC2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Overlay.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 6J9MPB7J82;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bg.overlay.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FF5CA9ABE39B79E01F400639 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		173E429B3E25578659A977B3 /* Build configuration list for PBXProject "Overlay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF5CA9ABE39B79E01F400639 /* Debug */,
+				56E5EA745EA0C1D2C0B38522 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		202631FFC6D68A88990468C3 /* Build configuration list for PBXNativeTarget "OverlayUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F2FE87700B40102D9BB294D /* Debug */,
+				5C74DFF8EF555687A1F31B89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3B3891208854F658B8E0BB4A /* Build configuration list for PBXNativeTarget "OverlayKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0E696AE9D61E3996979C30A7 /* Debug */,
+				63986DD33C4C77075170E5FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8F56465F02D2943593C411A3 /* Build configuration list for PBXNativeTarget "Overlay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				648E185FC56AA6A6B7DB7DC2 /* Debug */,
+				029970B430A7B136D619E9AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		270AB410D87125356386838F /* XCLocalSwiftPackageReference "Packages/OverlayCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/OverlayCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F4D8A1E0E2FBE3882C3FCE50 /* XCRemoteSwiftPackageReference "KeyboardKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/KeyboardKit/KeyboardKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		61E9D136BE61961AB79F1F36 /* OverlayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OverlayCore;
+		};
+		AD31A9CDCE42CF2DEEE6B73E /* OverlayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OverlayCore;
+		};
+		E36D2F5FF756E6C01850A04F /* KeyboardKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F4D8A1E0E2FBE3882C3FCE50 /* XCRemoteSwiftPackageReference "KeyboardKit" */;
+			productName = KeyboardKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 23F2E16F4528F78D5E201974 /* Project object */;
+}

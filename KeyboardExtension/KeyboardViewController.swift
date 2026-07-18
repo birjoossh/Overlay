@@ -1,0 +1,102 @@
+import UIKit
+import SwiftUI
+import KeyboardKit
+import OverlayCore
+
+/// KeyboardKit renders the system-parity keyboard (locale layouts, per-device
+/// metrics, callouts, shift behavior); OverlayCore stays the suggestion engine
+/// and our tagged suggestion strip is injected as the toolbar.
+final class KeyboardViewController: KeyboardInputViewController {
+    private let model = OverlaySuggestionsModel()
+    private let sessionStore = KeyboardSessionStore()
+    private let suggestionEngine = SuggestionEngine()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        writeHandshake()
+    }
+
+    override func viewWillSetupKeyboardView() {
+        super.viewWillSetupKeyboardView()
+        setupKeyboardView { [weak self] controller in
+            KeyboardView(
+                state: controller.state,
+                services: controller.services,
+                buttonContent: { $0.view },
+                buttonView: { $0.view },
+                collapsedView: { $0.view },
+                emojiKeyboard: { $0.view },
+                toolbar: { _ in
+                    OverlayToolbar(model: self?.model ?? OverlaySuggestionsModel()) { suggestion in
+                        self?.applySuggestion(suggestion)
+                    }
+                }
+            )
+        }
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        model.hasFullAccess = hasFullAccess
+        if hasFullAccess {
+            sessionStore.refreshActivePacks()
+        }
+        updateSuggestions()
+    }
+
+    override func textDidChange(_ textInput: UITextInput?) {
+        super.textDidChange(textInput)
+        updateSuggestions()
+    }
+
+    /// KeyboardKit calls this after every keyboard action — textDidChange does
+    /// NOT fire for text the keyboard itself inserts, so this is the reliable
+    /// per-keystroke refresh point.
+    override func performAutocomplete() {
+        super.performAutocomplete()
+        updateSuggestions()
+        // The proxy's documentContext can lag the insertion by a beat.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
+            self?.updateSuggestions()
+        }
+    }
+
+    private func applySuggestion(_ suggestion: TaggedSuggestion) {
+        guard let context = textDocumentProxy.documentContextBeforeInput,
+              let token = Tokenizer.currentToken(fromContextBeforeCursor: context) else { return }
+        for _ in token.unicodeScalars {
+            textDocumentProxy.deleteBackward()
+        }
+        textDocumentProxy.insertText(suggestion.word + " ")
+        updateSuggestions()
+    }
+
+    private func updateSuggestions() {
+        guard model.hasFullAccess,
+              let context = textDocumentProxy.documentContextBeforeInput,
+              let token = Tokenizer.currentToken(fromContextBeforeCursor: context) else {
+            model.suggestions = []
+            return
+        }
+        model.suggestions = suggestionEngine.suggestions(for: token, activePacks: sessionStore.activeIndices)
+    }
+
+    private func writeHandshake() {
+        guard let root = AppGroupConstants.domainPacksRoot() else { return }
+        HandshakeFile(domainPacksRoot: root).write()
+    }
+}
+
+/// Bridges the suggestion strip into KeyboardKit's toolbar slot.
+private struct OverlayToolbar: View {
+    @ObservedObject var model: OverlaySuggestionsModel
+    let onTap: (TaggedSuggestion) -> Void
+
+    var body: some View {
+        SuggestionStripView(
+            suggestions: model.suggestions,
+            hasFullAccess: model.hasFullAccess,
+            onTap: onTap
+        )
+    }
+}

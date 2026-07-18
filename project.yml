@@ -1,0 +1,89 @@
+name: Overlay
+options:
+  bundleIdPrefix: com.bg.overlay.app
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+packages:
+  OverlayCore:
+    path: Packages/OverlayCore
+  KeyboardKit:
+    url: https://github.com/KeyboardKit/KeyboardKit
+    majorVersion: 9.0.0
+
+targets:
+  Overlay:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - Info.plist
+          - Overlay.entitlements
+          - Resources/**
+          - Assets.xcassets/**
+      - path: App/Resources/Packs
+        type: folder
+      - path: App/Assets.xcassets
+    dependencies:
+      - package: OverlayCore
+      - target: OverlayKeyboard
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bg.overlay.app
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Overlay.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: false
+
+  OverlayUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Overlay
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bg.overlay.app.uitests
+        TEST_TARGET_NAME: Overlay
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_VERSION: "5.9"
+
+  OverlayKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardExtension
+        excludes:
+          - Info.plist
+          - KeyboardExtension.entitlements
+    dependencies:
+      - package: OverlayCore
+      - package: KeyboardKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bg.overlay.app.keyboard
+        INFOPLIST_FILE: KeyboardExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KeyboardExtension/KeyboardExtension.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: false
+        SKIP_INSTALL: true
+
+schemes:
+  Overlay:
+    build:
+      targets:
+        Overlay: all
+        OverlayKeyboard: all
+        OverlayUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - OverlayUITests

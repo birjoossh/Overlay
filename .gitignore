@@ -1,0 +1,13 @@
+# Xcode / SPM
+DerivedData/
+.build/
+xcuserdata/
+*.xcresult
+
+# Large raw datasets (downloaded by Scripts/build_*_pack.py, not shipped)
+Scripts/datasets/
+
+# Local review/scratch surfaces
+.lavish/
+.firecrawl/
+.DS_Store

@@ -22,7 +22,18 @@ final class KeyboardViewController: KeyboardInputViewController {
             KeyboardView(
                 state: controller.state,
                 services: controller.services,
-                buttonContent: { $0.view },
+                buttonContent: { params in
+                    if params.item.action == .space {
+                        // Like stock keyboards, briefly show this keyboard's
+                        // name on the space bar when the keyboard comes up.
+                        Keyboard.SpaceContent(
+                            localeText: "Overlay",
+                            spaceView: params.view
+                        )
+                    } else {
+                        params.view
+                    }
+                },
                 buttonView: { $0.view },
                 collapsedView: { $0.view },
                 emojiKeyboard: { $0.view },

@@ -22,6 +22,7 @@
 		690A36F513F3C002BE3B5C0A /* Packs in Resources */ = {isa = PBXBuildFile; fileRef = 2FB9556D91FDB0B902DF357A /* Packs */; };
 		699E4A385275DA1BAE1D7A67 /* PackDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA85F0B7C755F3BCCA45F36E /* PackDetailView.swift */; };
 		7716FCE0534EB5E29D986231 /* SettingsStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAB368693DBB9CAB7718BEE /* SettingsStatusView.swift */; };
+		9861F5C220BC760E94C01E20 /* SystemSuggestionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21C1FAF81C1300A410F40415 /* SystemSuggestionProvider.swift */; };
 		A639B97DB0CD54C363EA1FC5 /* OverlayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 61E9D136BE61961AB79F1F36 /* OverlayCore */; };
 		A64EEEAAA0702DD8E139B673 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB84BC73EDE6F7DDAF9E521 /* KeyboardViewController.swift */; };
 		B413395A4B4E3FC7B50510CF /* PackCatalogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C150531E75A59952EA6010C /* PackCatalogViewModel.swift */; };
@@ -69,9 +70,10 @@
 		0DB84BC73EDE6F7DDAF9E521 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
 		160C4CEC6E8B45829975728D /* OnboardingFullAccessExplainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFullAccessExplainerView.swift; sourceTree = "<group>"; };
 		168A372FD55DE691115E86D0 /* SuggestionStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionStripView.swift; sourceTree = "<group>"; };
+		21C1FAF81C1300A410F40415 /* SystemSuggestionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemSuggestionProvider.swift; sourceTree = "<group>"; };
 		2C150531E75A59952EA6010C /* PackCatalogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackCatalogViewModel.swift; sourceTree = "<group>"; };
 		2FB9556D91FDB0B902DF357A /* Packs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Packs; path = App/Resources/Packs; sourceTree = SOURCE_ROOT; };
-		4A0550DDB46632814CBE8083 /* OverlayKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OverlayKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4A0550DDB46632814CBE8083 /* OverlayKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OverlayKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4E6557F5F3067E198EA87770 /* PackCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackCatalogView.swift; sourceTree = "<group>"; };
 		5355CCDDDB1D202EEB50FBA5 /* OverlayE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayE2ETests.swift; sourceTree = "<group>"; };
 		546F53BB50AD474C45AE1048 /* OverlayUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OverlayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -86,7 +88,7 @@
 		B9D5D7F440F67D55F27DD272 /* PackRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackRowView.swift; sourceTree = "<group>"; };
 		BD0C8F5929ADD931449C3F90 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
 		BEAB368693DBB9CAB7718BEE /* SettingsStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStatusView.swift; sourceTree = "<group>"; };
-		BEBA155C2D1BD3DC9650E852 /* Overlay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Overlay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BEBA155C2D1BD3DC9650E852 /* Overlay.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Overlay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC1A345954B2C6991F6933F2 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
 		FA85F0B7C755F3BCCA45F36E /* PackDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -189,6 +191,7 @@
 			children = (
 				59B509C87F187CDB06C4356D /* KeyboardSessionStore.swift */,
 				05ED3AEAF668EB24AAF302B1 /* KeyboardState.swift */,
+				21C1FAF81C1300A410F40415 /* SystemSuggestionProvider.swift */,
 			);
 			path = State;
 			sourceTree = "<group>";
@@ -378,6 +381,7 @@
 				A64EEEAAA0702DD8E139B673 /* KeyboardViewController.swift in Sources */,
 				08B42A8503F2CB338D2BD856 /* SuggestionChipView.swift in Sources */,
 				57AC0791A8EACD7F51E25829 /* SuggestionStripView.swift in Sources */,
+				9861F5C220BC760E94C01E20 /* SystemSuggestionProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -422,7 +426,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/Overlay.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 6J9MPB7J82;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -440,7 +443,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = KeyboardExtension/KeyboardExtension.entitlements;
-				DEVELOPMENT_TEAM = 6J9MPB7J82;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = KeyboardExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -552,7 +554,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = KeyboardExtension/KeyboardExtension.entitlements;
-				DEVELOPMENT_TEAM = 6J9MPB7J82;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = KeyboardExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -574,7 +575,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/Overlay.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 6J9MPB7J82;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

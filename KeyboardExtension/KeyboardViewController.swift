@@ -10,6 +10,7 @@ final class KeyboardViewController: KeyboardInputViewController {
     private let model = OverlaySuggestionsModel()
     private let sessionStore = KeyboardSessionStore()
     private let suggestionEngine = SuggestionEngine()
+    private let systemProvider = SystemSuggestionProvider()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -83,13 +84,24 @@ final class KeyboardViewController: KeyboardInputViewController {
     }
 
     private func updateSuggestions() {
-        guard model.hasFullAccess,
-              let context = textDocumentProxy.documentContextBeforeInput,
+        guard let context = textDocumentProxy.documentContextBeforeInput,
               let token = Tokenizer.currentToken(fromContextBeforeCursor: context) else {
             model.suggestions = []
             return
         }
-        model.suggestions = suggestionEngine.suggestions(for: token, activePacks: sessionStore.activeIndices)
+
+        // Packs first (they're the differentiator; need Full Access for the
+        // shared container), then the system dictionary fills the blanks —
+        // enhancing stock behavior, never replacing it. UITextChecker runs
+        // in-process, so system suggestions work even without Full Access.
+        let packResults = model.hasFullAccess
+            ? suggestionEngine.suggestions(for: token, activePacks: sessionStore.activeIndices)
+            : []
+        let packWords = Set(packResults.map { $0.word.lowercased() })
+        let systemResults = systemProvider
+            .suggestions(for: token, language: state.keyboardContext.locale.identifier)
+            .filter { !packWords.contains($0.word.lowercased()) }
+        model.suggestions = packResults + systemResults
     }
 
     private func writeHandshake() {

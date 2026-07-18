@@ -8,6 +8,22 @@ import OverlayCore
 struct SystemSuggestionProvider {
     private let checker = UITextChecker()
 
+    /// Stock-like predictions for when there is no in-progress token (fresh
+    /// field, or right after a space) so the strip is never blank — mirroring
+    /// the stock keyboard's QuickType bar at sentence starts.
+    func starterPredictions(language: String) -> [TaggedSuggestion] {
+        guard language.lowercased().hasPrefix("en") else { return [] }
+        return ["I", "The", "I'm"].map {
+            TaggedSuggestion(
+                word: $0,
+                sourcePackIDs: [],
+                sourcePackDisplayNames: [],
+                editDistance: 0,
+                frequency: 0
+            )
+        }
+    }
+
     func suggestions(for token: String, language: String, limit: Int = 3) -> [TaggedSuggestion] {
         guard token.count >= 2 else { return [] }
         let range = NSRange(location: 0, length: (token as NSString).length)

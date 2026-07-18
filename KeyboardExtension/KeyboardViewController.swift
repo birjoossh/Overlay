@@ -74,10 +74,13 @@ final class KeyboardViewController: KeyboardInputViewController {
     }
 
     private func applySuggestion(_ suggestion: TaggedSuggestion) {
-        guard let context = textDocumentProxy.documentContextBeforeInput,
-              let token = Tokenizer.currentToken(fromContextBeforeCursor: context) else { return }
-        for _ in token.unicodeScalars {
-            textDocumentProxy.deleteBackward()
+        // Replace the in-progress token if there is one; starter predictions
+        // (no token) just insert.
+        if let context = textDocumentProxy.documentContextBeforeInput,
+           let token = Tokenizer.currentToken(fromContextBeforeCursor: context) {
+            for _ in token.unicodeScalars {
+                textDocumentProxy.deleteBackward()
+            }
         }
         textDocumentProxy.insertText(suggestion.word + " ")
         updateSuggestions()
@@ -86,7 +89,10 @@ final class KeyboardViewController: KeyboardInputViewController {
     private func updateSuggestions() {
         guard let context = textDocumentProxy.documentContextBeforeInput,
               let token = Tokenizer.currentToken(fromContextBeforeCursor: context) else {
-            model.suggestions = []
+            // No in-progress word: show stock-like starter predictions
+            // instead of a blank strip, as the stock keyboard does.
+            model.suggestions = systemProvider
+                .starterPredictions(language: state.keyboardContext.locale.identifier)
             return
         }
 

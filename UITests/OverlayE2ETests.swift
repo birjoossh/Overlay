@@ -29,6 +29,23 @@ final class OverlayE2ETests: XCTestCase {
         let searchField = app.searchFields.firstMatch
         XCTAssertTrue(searchField.waitForExistence(timeout: 10), "Search field not found")
         searchField.tap()
+
+        // While the name window is open, the space key's accessibility label
+        // is the keyboard name itself. Only assert when Overlay came up
+        // directly (it's the sim's last-used keyboard); if the system
+        // keyboard shows first the window would elapse during switching.
+        if overlayKeyboardVisible(app) {
+            // KeyboardKit pins the space *button's* label to "space"; the name
+            // shows as a StaticText inside it during the window.
+            let spaceName = app.staticTexts["Overlay"]
+            XCTAssertTrue(spaceName.waitForExistence(timeout: 2.5),
+                          "Space key did not show the keyboard name after switch")
+            let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            shot.name = "space-shows-keyboard-name"
+            shot.lifetime = .keepAlways
+            add(shot)
+        }
+
         dismissKeyboardTutorialIfPresent(app)
 
         try switchToOverlayKeyboard(app)

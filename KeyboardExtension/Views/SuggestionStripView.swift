@@ -8,9 +8,11 @@ struct SuggestionStripView: View {
 
     var body: some View {
         // Always occupy the strip's full height so key rows don't shift when
-        // suggestions appear or disappear.
+        // suggestions appear or disappear. System-dictionary suggestions work
+        // without Full Access, so the banner only shows when there is nothing
+        // else to display.
         Group {
-            if !hasFullAccess {
+            if !hasFullAccess && suggestions.isEmpty {
                 fullAccessBanner
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {

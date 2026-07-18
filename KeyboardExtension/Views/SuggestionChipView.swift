@@ -11,9 +11,13 @@ struct SuggestionChipView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(suggestion.word)
                     .font(.subheadline.weight(.semibold))
-                Text(badgeText)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                // System-dictionary suggestions have no source pack and render
+                // untagged, like stock QuickType.
+                if let badgeText {
+                    Text(badgeText)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
@@ -22,10 +26,10 @@ struct SuggestionChipView: View {
         .buttonStyle(.plain)
     }
 
-    private var badgeText: String {
+    private var badgeText: String? {
         if suggestion.sourcePackDisplayNames.count > 1 {
             return "+\(suggestion.sourcePackDisplayNames.count) packs"
         }
-        return suggestion.sourcePackDisplayNames.first ?? ""
+        return suggestion.sourcePackDisplayNames.first
     }
 }

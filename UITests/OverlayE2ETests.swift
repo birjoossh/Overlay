@@ -33,6 +33,18 @@ final class OverlayE2ETests: XCTestCase {
 
         try switchToOverlayKeyboard(app)
 
+        // With no word in progress the strip must show starter predictions,
+        // not sit blank. Seeds show cold, learned starters take over across
+        // runs (this test itself teaches "Kaise"); "I" is skipped since it
+        // collides with the shifted letter key.
+        let starterChip = app.buttons.matching(
+            NSPredicate(format: "label IN %@", ["The", "I'm", "Kaise"])
+        ).firstMatch
+        XCTAssertTrue(
+            starterChip.waitForExistence(timeout: 5),
+            "Starter prediction chip did not appear on empty context:\n\(app.debugDescription)"
+        )
+
         tapKey(app, "k")
         tapKey(app, "s")
         tapKey(app, "e")

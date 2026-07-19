@@ -11,6 +11,20 @@ final class KeyboardViewController: KeyboardInputViewController {
     private let sessionStore = KeyboardSessionStore()
     private let suggestionEngine = SuggestionEngine()
     private let systemProvider = SystemSuggestionProvider()
+    // Lives in the extension's own container, so it works without Full Access.
+    private let starterLexicon = StarterLexicon(
+        directory: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+    )
+    /// The in-progress token as of the last suggestion refresh, so a token
+    /// disappearing behind a fresh separator can be registered as a
+    /// completed word.
+    private var lastToken: String?
+
+    /// Predictions and learning follow the device language, like stock
+    /// QuickType — not the keyboard layout's locale.
+    private var systemLanguage: String {
+        Locale.preferredLanguages.first ?? "en"
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -74,19 +88,62 @@ final class KeyboardViewController: KeyboardInputViewController {
     }
 
     private func applySuggestion(_ suggestion: TaggedSuggestion) {
-        guard let context = textDocumentProxy.documentContextBeforeInput,
-              let token = Tokenizer.currentToken(fromContextBeforeCursor: context) else { return }
-        for _ in token.unicodeScalars {
-            textDocumentProxy.deleteBackward()
+        // Replace the in-progress token if there is one; starter predictions
+        // (no token) just insert.
+        let context = textDocumentProxy.documentContextBeforeInput ?? ""
+        var leadingContext = context
+        if let token = Tokenizer.currentToken(fromContextBeforeCursor: context) {
+            for _ in token.unicodeScalars {
+                textDocumentProxy.deleteBackward()
+            }
+            leadingContext = String(context.dropLast(token.count))
         }
         textDocumentProxy.insertText(suggestion.word + " ")
+        registerAccepted(word: suggestion.word, leadingContext: leadingContext)
         updateSuggestions()
     }
 
+    /// An accepted or completed word updates the dictionary, like stock:
+    /// unknown words join the system spell-check dictionary, and words at
+    /// sentence starts feed the starter predictions.
+    private func registerAccepted(word: String, leadingContext: String) {
+        systemProvider.learn(word: word, language: state.keyboardContext.locale.identifier)
+        if StarterLexicon.isSentenceStart(afterContext: leadingContext) {
+            starterLexicon.recordSentenceStart(
+                word: word,
+                language: SystemSuggestionProvider.languageCode(from: systemLanguage)
+            )
+        }
+    }
+
+    /// Detects a token that just got sealed by a separator (space, period, …)
+    /// and registers it as a completed word.
+    private func registerCompletedWordIfNeeded(context: String?, token: String?) {
+        guard token == nil, let completed = lastToken, let context, !context.isEmpty else { return }
+        let beforeSeparator = String(context.dropLast())
+        guard Tokenizer.currentToken(fromContextBeforeCursor: beforeSeparator) == completed else { return }
+        let leadingContext = String(beforeSeparator.dropLast(completed.count))
+        registerAccepted(word: completed, leadingContext: leadingContext)
+    }
+
     private func updateSuggestions() {
-        guard let context = textDocumentProxy.documentContextBeforeInput,
-              let token = Tokenizer.currentToken(fromContextBeforeCursor: context) else {
-            model.suggestions = []
+        let context = textDocumentProxy.documentContextBeforeInput
+        let token = context.flatMap { Tokenizer.currentToken(fromContextBeforeCursor: $0) }
+        registerCompletedWordIfNeeded(context: context, token: token)
+        lastToken = token
+
+        guard let token else {
+            // No in-progress word: show stock-like starter predictions
+            // instead of a blank strip, as the stock keyboard does. The
+            // user's own most-used sentence starters rank ahead of seeds.
+            let language = systemLanguage
+            model.suggestions = systemProvider.starterPredictions(
+                language: language,
+                learned: starterLexicon.topStarters(
+                    language: SystemSuggestionProvider.languageCode(from: language),
+                    limit: 3
+                )
+            )
             return
         }
 

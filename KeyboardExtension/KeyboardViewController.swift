@@ -14,6 +14,7 @@ final class KeyboardViewController: KeyboardInputViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        services.styleService = OverlayStyleService(keyboardContext: state.keyboardContext)
         writeHandshake()
     }
 

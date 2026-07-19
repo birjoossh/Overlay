@@ -22,6 +22,7 @@
 		690A36F513F3C002BE3B5C0A /* Packs in Resources */ = {isa = PBXBuildFile; fileRef = 2FB9556D91FDB0B902DF357A /* Packs */; };
 		699E4A385275DA1BAE1D7A67 /* PackDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA85F0B7C755F3BCCA45F36E /* PackDetailView.swift */; };
 		7716FCE0534EB5E29D986231 /* SettingsStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAB368693DBB9CAB7718BEE /* SettingsStatusView.swift */; };
+		8BD78911BC1E91A77EC04AF5 /* OverlayStyleService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C29574BFFCCC1C06128252 /* OverlayStyleService.swift */; };
 		9861F5C220BC760E94C01E20 /* SystemSuggestionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21C1FAF81C1300A410F40415 /* SystemSuggestionProvider.swift */; };
 		A639B97DB0CD54C363EA1FC5 /* OverlayCore in Frameworks */ = {isa = PBXBuildFile; productRef = 61E9D136BE61961AB79F1F36 /* OverlayCore */; };
 		A64EEEAAA0702DD8E139B673 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB84BC73EDE6F7DDAF9E521 /* KeyboardViewController.swift */; };
@@ -68,6 +69,7 @@
 /* Begin PBXFileReference section */
 		05ED3AEAF668EB24AAF302B1 /* KeyboardState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardState.swift; sourceTree = "<group>"; };
 		0DB84BC73EDE6F7DDAF9E521 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		13C29574BFFCCC1C06128252 /* OverlayStyleService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayStyleService.swift; sourceTree = "<group>"; };
 		160C4CEC6E8B45829975728D /* OnboardingFullAccessExplainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFullAccessExplainerView.swift; sourceTree = "<group>"; };
 		168A372FD55DE691115E86D0 /* SuggestionStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionStripView.swift; sourceTree = "<group>"; };
 		21C1FAF81C1300A410F40415 /* SystemSuggestionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemSuggestionProvider.swift; sourceTree = "<group>"; };
@@ -235,6 +237,7 @@
 			isa = PBXGroup;
 			children = (
 				0DB84BC73EDE6F7DDAF9E521 /* KeyboardViewController.swift */,
+				13C29574BFFCCC1C06128252 /* OverlayStyleService.swift */,
 				80F773689D5A009895E19F4C /* State */,
 				1D7553A9B6F0B77E8DE5C66A /* Views */,
 			);
@@ -379,6 +382,7 @@
 				5B07E6383714C54BD56FF1C8 /* KeyboardSessionStore.swift in Sources */,
 				E7F88D4AC0033F268FD015AD /* KeyboardState.swift in Sources */,
 				A64EEEAAA0702DD8E139B673 /* KeyboardViewController.swift in Sources */,
+				8BD78911BC1E91A77EC04AF5 /* OverlayStyleService.swift in Sources */,
 				08B42A8503F2CB338D2BD856 /* SuggestionChipView.swift in Sources */,
 				57AC0791A8EACD7F51E25829 /* SuggestionStripView.swift in Sources */,
 				9861F5C220BC760E94C01E20 /* SystemSuggestionProvider.swift in Sources */,

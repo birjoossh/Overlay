@@ -28,6 +28,7 @@ final class KeyboardViewController: KeyboardInputViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        services.layoutService = OverlayEmojiLayoutService(base: services.layoutService)
         writeHandshake()
     }
 
@@ -51,7 +52,15 @@ final class KeyboardViewController: KeyboardInputViewController {
                 },
                 buttonView: { $0.view },
                 collapsedView: { $0.view },
-                emojiKeyboard: { $0.view },
+                emojiKeyboard: { params in
+                    OverlayEmojiKeyboardView(
+                        style: params.style,
+                        actionHandler: controller.services.actionHandler,
+                        height: controller.services.layoutService
+                            .keyboardLayout(for: controller.state.keyboardContext)
+                            .totalHeight
+                    )
+                },
                 toolbar: { _ in
                     OverlayToolbar(model: self?.model ?? OverlaySuggestionsModel()) { suggestion in
                         self?.applySuggestion(suggestion)

@@ -41,10 +41,10 @@ final class KeyboardViewController: KeyboardInputViewController {
                 buttonContent: { params in
                     if params.item.action == .space {
                         // Like stock keyboards, briefly show this keyboard's
-                        // name on the space bar when the keyboard comes up.
-                        Keyboard.SpaceContent(
-                            localeText: "Overlay",
-                            spaceView: params.view
+                        // name on the space bar on every keyboard switch.
+                        OverlaySpaceContent(
+                            model: self?.model ?? OverlaySuggestionsModel(),
+                            standardContent: params.view
                         )
                     } else {
                         params.view
@@ -73,6 +73,7 @@ final class KeyboardViewController: KeyboardInputViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         model.hasFullAccess = hasFullAccess
+        model.spaceNameDeadline = Date().addingTimeInterval(3.0)
         if hasFullAccess {
             sessionStore.refreshActivePacks()
         }
@@ -173,6 +174,38 @@ final class KeyboardViewController: KeyboardInputViewController {
     private func writeHandshake() {
         guard let root = AppGroupConstants.domainPacksRoot() else { return }
         HandshakeFile(domainPacksRoot: root).write()
+    }
+}
+
+/// Space key content: shows the keyboard's name for a moment after every
+/// keyboard switch (per the model's deadline), then fades to the standard
+/// space content — matching stock keyboard behavior.
+private struct OverlaySpaceContent<StandardContent: View>: View {
+    @ObservedObject var model: OverlaySuggestionsModel
+    let standardContent: StandardContent
+    @State private var showName = false
+
+    var body: some View {
+        ZStack {
+            Keyboard.ButtonTitle(text: "Overlay", action: .space)
+                .opacity(showName ? 1 : 0)
+            standardContent
+                .opacity(showName ? 0 : 1)
+        }
+        .onAppear(perform: syncWithDeadline)
+        .onChange(of: model.spaceNameDeadline) { _ in syncWithDeadline() }
+    }
+
+    private func syncWithDeadline() {
+        let remaining = model.spaceNameDeadline.timeIntervalSinceNow
+        guard remaining > 0 else {
+            showName = false
+            return
+        }
+        showName = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + remaining) {
+            withAnimation { showName = false }
+        }
     }
 }
 

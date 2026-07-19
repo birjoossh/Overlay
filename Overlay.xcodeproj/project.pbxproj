@@ -13,6 +13,7 @@
 		1774632BA7A2BF7092D184F4 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC1A345954B2C6991F6933F2 /* OnboardingViewModel.swift */; };
 		21AA1C7901772AD2DEBB7C82 /* OnboardingWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736032028711AB110B146809 /* OnboardingWelcomeView.swift */; };
 		379E631E932A5B49C64A3C24 /* OverlayCore in Frameworks */ = {isa = PBXBuildFile; productRef = AD31A9CDCE42CF2DEEE6B73E /* OverlayCore */; };
+		43CAAD947E563C83808B9A59 /* OverlayEmojiKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765C338BF26E9AA8B6553BF3 /* OverlayEmojiKeyboardView.swift */; };
 		4A962AB0C7F83EC2116A7823 /* OverlayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84436FB78F5AD35EE127377B /* OverlayApp.swift */; };
 		54C7A3E357B9349EAF7203B0 /* OverlayE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5355CCDDDB1D202EEB50FBA5 /* OverlayE2ETests.swift */; };
 		55206D999A2065E3A6F5EA5C /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0C8F5929ADD931449C3F90 /* OnboardingFlowView.swift */; };
@@ -31,6 +32,7 @@
 		C2FC11D26D14B1A4A4962E60 /* OnboardingFullAccessExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160C4CEC6E8B45829975728D /* OnboardingFullAccessExplainerView.swift */; };
 		C49A99493879C0ED3BF88584 /* KeyboardKit in Frameworks */ = {isa = PBXBuildFile; productRef = E36D2F5FF756E6C01850A04F /* KeyboardKit */; };
 		E7F88D4AC0033F268FD015AD /* KeyboardState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05ED3AEAF668EB24AAF302B1 /* KeyboardState.swift */; };
+		E9CC2FC0A0D9FBE877804799 /* OverlayEmojiLayoutService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30FCCC457028E94D3777B7A /* OverlayEmojiLayoutService.swift */; };
 		F4157E88B7EC71A836AAC16C /* PackRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9D5D7F440F67D55F27DD272 /* PackRowView.swift */; };
 /* End PBXBuildFile section */
 
@@ -79,6 +81,7 @@
 		546F53BB50AD474C45AE1048 /* OverlayUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OverlayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		59B509C87F187CDB06C4356D /* KeyboardSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardSessionStore.swift; sourceTree = "<group>"; };
 		736032028711AB110B146809 /* OnboardingWelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWelcomeView.swift; sourceTree = "<group>"; };
+		765C338BF26E9AA8B6553BF3 /* OverlayEmojiKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayEmojiKeyboardView.swift; sourceTree = "<group>"; };
 		84436FB78F5AD35EE127377B /* OverlayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayApp.swift; sourceTree = "<group>"; };
 		8B28C7BD9269086705D6942B /* OnboardingEnableKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingEnableKeyboardView.swift; sourceTree = "<group>"; };
 		98584EA171714B049D09E61D /* OverlayCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = OverlayCore; path = Packages/OverlayCore; sourceTree = SOURCE_ROOT; };
@@ -90,6 +93,7 @@
 		BEAB368693DBB9CAB7718BEE /* SettingsStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStatusView.swift; sourceTree = "<group>"; };
 		BEBA155C2D1BD3DC9650E852 /* Overlay.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Overlay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC1A345954B2C6991F6933F2 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
+		F30FCCC457028E94D3777B7A /* OverlayEmojiLayoutService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayEmojiLayoutService.swift; sourceTree = "<group>"; };
 		FA85F0B7C755F3BCCA45F36E /* PackDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -161,6 +165,7 @@
 		1D7553A9B6F0B77E8DE5C66A /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				765C338BF26E9AA8B6553BF3 /* OverlayEmojiKeyboardView.swift */,
 				A2FFD250C490C67A33CC8C5B /* SuggestionChipView.swift */,
 				168A372FD55DE691115E86D0 /* SuggestionStripView.swift */,
 			);
@@ -235,6 +240,7 @@
 			isa = PBXGroup;
 			children = (
 				0DB84BC73EDE6F7DDAF9E521 /* KeyboardViewController.swift */,
+				F30FCCC457028E94D3777B7A /* OverlayEmojiLayoutService.swift */,
 				80F773689D5A009895E19F4C /* State */,
 				1D7553A9B6F0B77E8DE5C66A /* Views */,
 			);
@@ -379,6 +385,8 @@
 				5B07E6383714C54BD56FF1C8 /* KeyboardSessionStore.swift in Sources */,
 				E7F88D4AC0033F268FD015AD /* KeyboardState.swift in Sources */,
 				A64EEEAAA0702DD8E139B673 /* KeyboardViewController.swift in Sources */,
+				43CAAD947E563C83808B9A59 /* OverlayEmojiKeyboardView.swift in Sources */,
+				E9CC2FC0A0D9FBE877804799 /* OverlayEmojiLayoutService.swift in Sources */,
 				08B42A8503F2CB338D2BD856 /* SuggestionChipView.swift in Sources */,
 				57AC0791A8EACD7F51E25829 /* SuggestionStripView.swift in Sources */,
 				9861F5C220BC760E94C01E20 /* SystemSuggestionProvider.swift in Sources */,

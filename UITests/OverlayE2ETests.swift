@@ -50,6 +50,18 @@ final class OverlayE2ETests: XCTestCase {
 
         try switchToOverlayKeyboard(app)
 
+        // With no word in progress the strip must show starter predictions,
+        // not sit blank. Seeds show cold, learned starters take over across
+        // runs (this test itself teaches "Kaise"); "I" is skipped since it
+        // collides with the shifted letter key.
+        let starterChip = app.buttons.matching(
+            NSPredicate(format: "label IN %@", ["The", "I'm", "Kaise"])
+        ).firstMatch
+        XCTAssertTrue(
+            starterChip.waitForExistence(timeout: 5),
+            "Starter prediction chip did not appear on empty context:\n\(app.debugDescription)"
+        )
+
         tapKey(app, "k")
         tapKey(app, "s")
         tapKey(app, "e")
@@ -83,6 +95,53 @@ final class OverlayE2ETests: XCTestCase {
         XCTAssertTrue(
             fieldValue.localizedCaseInsensitiveContains("kaise"),
             "Expected search field to contain 'kaise' after tapping chip, was: '\(fieldValue)'"
+        )
+    }
+
+    /// The emoji key must be present next to the globe key, open our emoji
+    /// board, insert an emoji, and return to the letter keys via ABC.
+    func testEmojiKeyboard() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        completeOnboardingIfNeeded(app)
+
+        let searchField = app.searchFields.firstMatch
+        XCTAssertTrue(searchField.waitForExistence(timeout: 10), "Search field not found")
+        searchField.tap()
+        dismissKeyboardTutorialIfPresent(app)
+
+        try switchToOverlayKeyboard(app)
+
+        let emojiKey = app.buttons["Keyboard Type - emojis"]
+        XCTAssertTrue(
+            emojiKey.waitForExistence(timeout: 5),
+            "Emoji key missing from bottom row. Hierarchy:\n\(app.debugDescription)"
+        )
+        emojiKey.tap()
+
+        let smiley = app.buttons["😀"]
+        XCTAssertTrue(
+            smiley.waitForExistence(timeout: 5),
+            "Emoji grid did not appear after tapping the emoji key:\n\(app.debugDescription)"
+        )
+
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "emoji-keyboard"
+        shot.lifetime = .keepAlways
+        add(shot)
+
+        smiley.tap()
+        let fieldValue = (searchField.value as? String) ?? ""
+        XCTAssertTrue(
+            fieldValue.contains("😀"),
+            "Expected search field to contain the tapped emoji, was: '\(fieldValue)'"
+        )
+
+        app.buttons["ABC"].tap()
+        XCTAssertTrue(
+            app.buttons["q"].waitForExistence(timeout: 5) || app.buttons["Q"].exists,
+            "Letter keys did not return after tapping ABC:\n\(app.debugDescription)"
         )
     }
 

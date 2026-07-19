@@ -8,12 +8,34 @@ import OverlayCore
 struct SystemSuggestionProvider {
     private let checker = UITextChecker()
 
+    /// Cold-start seeds per language code. Stock's own predictions come from
+    /// a private on-device language model with no public API; these mirror
+    /// its well-known sentence starters and only matter until the user's own
+    /// starters (learned via `StarterLexicon`) take over.
+    private static let seedStarters: [String: [String]] = [
+        "en": ["I", "The", "I'm"],
+        "es": ["Yo", "No", "Hola"],
+        "fr": ["Je", "Le", "Bonjour"],
+        "de": ["Ich", "Das", "Hallo"],
+        "pt": ["Eu", "Sim", "Olá"],
+        "it": ["Io", "Sì", "Ciao"],
+        "hi": ["Main", "Haan", "Kya"],
+    ]
+
     /// Stock-like predictions for when there is no in-progress token (fresh
     /// field, or right after a space) so the strip is never blank — mirroring
-    /// the stock keyboard's QuickType bar at sentence starts.
-    func starterPredictions(language: String) -> [TaggedSuggestion] {
-        guard language.lowercased().hasPrefix("en") else { return [] }
-        return ["I", "The", "I'm"].map {
+    /// the stock keyboard's QuickType bar at sentence starts. `language` is
+    /// the system default language; the user's own most-used sentence
+    /// starters rank first, seeds fill the remaining slots.
+    func starterPredictions(language: String, learned: [String]) -> [TaggedSuggestion] {
+        let code = Self.languageCode(from: language)
+        var words = learned
+        for seed in Self.seedStarters[code] ?? [] where words.count < 3 {
+            if !words.contains(where: { $0.caseInsensitiveCompare(seed) == .orderedSame }) {
+                words.append(seed)
+            }
+        }
+        return words.prefix(3).map {
             TaggedSuggestion(
                 word: $0,
                 sourcePackIDs: [],
@@ -22,6 +44,27 @@ struct SystemSuggestionProvider {
                 frequency: 0
             )
         }
+    }
+
+    /// "en-GB" / "en_GB" / "en" → "en".
+    static func languageCode(from language: String) -> String {
+        language
+            .split(whereSeparator: { $0 == "-" || $0 == "_" })
+            .first.map { $0.lowercased() } ?? language.lowercased()
+    }
+
+    /// Add a word the user typed or accepted to the system spell-check
+    /// dictionary, so future corrections and completions include it — the
+    /// same learning the stock keyboard does. Only unknown words are learned;
+    /// short fragments are skipped to keep typos out of the dictionary.
+    func learn(word: String, language: String) {
+        guard word.count >= 3, !UITextChecker.hasLearnedWord(word) else { return }
+        let range = NSRange(location: 0, length: (word as NSString).length)
+        let misspelled = checker.rangeOfMisspelledWord(
+            in: word, range: range, startingAt: 0, wrap: false, language: language
+        )
+        guard misspelled.location != NSNotFound else { return }
+        UITextChecker.learnWord(word)
     }
 
     func suggestions(for token: String, language: String, limit: Int = 3) -> [TaggedSuggestion] {
